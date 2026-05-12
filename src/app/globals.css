@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body {
+  background: #fafafa;
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* 极简风格：所有大字标题用更紧的字距 */
+h1, h2, h3 {
+  letter-spacing: -0.025em;
+}
+
+/* 选中颜色 */
+::selection {
+  background: #0033ff;
+  color: white;
+}
+
+/* 简洁的 hover 过渡 */
+a, button {
+  transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
