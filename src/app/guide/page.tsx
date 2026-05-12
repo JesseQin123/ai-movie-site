@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { AutoTrack } from "@/components/AutoTrack";
 import { RegisterForm } from "@/components/RegisterForm";
+import { Marquee } from "@/components/Marquee";
 
-export const metadata = { title: "NYC AI Tech Week 攻略" };
+export const metadata = {
+  title: "NYC AI Tech Week 攻略",
+  description:
+    "整周高质量 AI 活动手册：核心专场、Networking 节奏、投资人雷达、SVAIFF 投稿建议。"
+};
 
-// 攻略板块 — 内容可以慢慢扩，先把骨架立起来
 const SECTIONS = [
   {
     n: "01",
@@ -38,40 +42,82 @@ const SECTIONS = [
   }
 ];
 
+const TIMELINE = [
+  { when: "活动前 5–7 天", what: "整周完整版攻略首发：场地、嘉宾、时间表" },
+  { when: "活动当周每天", what: "实时更新：场地变动 / 嘉宾追加 / 当晚高密度活动" },
+  { when: "5/30 当天 12:00", what: "现场签到二维码与场地动线推送" },
+  { when: "活动结束后", what: "回顾、后续活动预告、SVAIFF 纽约赛区进展" }
+];
+
+const MARQUEE = [
+  "NYC AI TECH WEEK · 2026",
+  "FOUNDERS · INVESTORS · CREATORS",
+  "WEEK MAP · NETWORKING · DEMO DAY",
+  "SVAIFF NYC EDITION",
+  "RECEIVE THE GUIDE BY EMAIL"
+];
+
 export default function GuidePage() {
   return (
     <>
       <AutoTrack page="/guide" />
 
       {/* HERO */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-6 pt-24 pb-20">
-          <div className="text-sm uppercase tracking-[0.2em] text-ink-muted mb-6">
+      <section className="cinematic">
+        <div className="mx-auto max-w-6xl px-6 pt-28 pb-20">
+          <div className="text-[11px] uppercase tracking-[0.3em] text-gold mb-6">
             NYC AI Tech Week 2026 · 攻略
           </div>
-          <h1 className="text-5xl md:text-7xl font-semibold tracking-tighter2 leading-[1.05]">
+          <h1 className="text-5xl md:text-[104px] font-semibold tracking-tighter2 leading-[0.96] text-white">
             一周里
             <br />
-            <span className="text-accent">看什么、见谁、去哪。</span>
+            <span className="text-gold">看什么、见谁、去哪。</span>
           </h1>
-          <p className="mt-8 text-xl md:text-2xl text-ink-soft max-w-3xl leading-relaxed">
-            我们替你筛过整周的活动，挑出最值得参加的专场、最值得认识的人，给你一条高密度但不混乱的路线。
+          <p className="mt-8 text-xl md:text-2xl text-white/75 max-w-3xl leading-relaxed">
+            我们替你筛过整周的活动，挑出最值得参加的专场、最值得认识的人，
+            给你一条高密度但不混乱的路线。
           </p>
+          <div className="mt-12 flex flex-wrap gap-3">
+            <Link
+              href="#unlock"
+              className="bg-gold text-ink px-7 py-3.5 rounded-full text-base font-medium hover:opacity-90"
+            >
+              留邮箱发我攻略
+            </Link>
+            <Link
+              href="/film-festival"
+              className="border border-white/25 text-white px-7 py-3.5 rounded-full text-base hover:border-white"
+            >
+              AI 电影节投稿 →
+            </Link>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 py-5">
+          <Marquee items={MARQUEE} />
         </div>
       </section>
 
-      {/* VIDEO PLACEHOLDER */}
+      {/* HIGHLIGHT REEL */}
       <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="mx-auto max-w-6xl px-6 py-20">
           <div className="text-sm uppercase tracking-[0.2em] text-ink-muted mb-3">
             Highlight reel
           </div>
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tighter2 mb-8">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tighter2 mb-10">
             往届现场。
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <VideoPlaceholder title="AI 电影节 · 英文版精选" note="Jesse 之前剪的英文版" />
-            <VideoPlaceholder title="纽约站 · 现场氛围" note="过去 10 场 AI / 创作者活动剪辑" />
+            <VideoPoster
+              title="AI 电影节 · 英文版精选"
+              note="Jesse 之前剪的英文版"
+              hue="from-[#1a0c0c] via-[#2a0d10] to-[#080808]"
+            />
+            <VideoPoster
+              title="纽约站 · 现场氛围"
+              note="过去 10 场 AI / 创作者活动剪辑"
+              hue="from-[#0c0c1a] via-[#0d172a] to-[#080808]"
+            />
           </div>
           <div className="mt-6 text-sm text-ink-muted">
             * 视频素材占位中，等 Jesse 发过来后替换。
@@ -79,11 +125,11 @@ export default function GuidePage() {
         </div>
       </section>
 
-      {/* SECTIONS — what's in the guide */}
+      {/* SECTIONS */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <div className="text-sm uppercase tracking-[0.2em] text-ink-muted mb-3">
-            What's inside
+            What&apos;s inside
           </div>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tighter2">
             攻略里都有什么。
@@ -96,6 +142,29 @@ export default function GuidePage() {
                   <h3 className="text-xl font-medium">{s.title}</h3>
                   <p className="mt-3 text-ink-soft leading-relaxed">{s.body}</p>
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DELIVERY TIMELINE */}
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <div className="text-sm uppercase tracking-[0.2em] text-ink-muted mb-3">
+            Delivery
+          </div>
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tighter2 mb-10">
+            什么时候发到你邮箱。
+          </h2>
+          <div className="grid md:grid-cols-4 gap-6">
+            {TIMELINE.map((t, i) => (
+              <div key={t.when} className="border-t border-ink pt-5">
+                <div className="text-xs text-ink-muted font-mono">
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+                <div className="mt-2 text-base font-medium">{t.when}</div>
+                <div className="mt-2 text-sm text-ink-soft leading-relaxed">{t.what}</div>
               </div>
             ))}
           </div>
@@ -141,18 +210,34 @@ export default function GuidePage() {
   );
 }
 
-function VideoPlaceholder({ title, note }: { title: string; note: string }) {
+function VideoPoster({
+  title,
+  note,
+  hue
+}: {
+  title: string;
+  note: string;
+  hue: string;
+}) {
   return (
-    <div className="aspect-video rounded-2xl bg-ink/5 border border-line flex items-center justify-center relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-ink/0 via-ink/0 to-ink/[0.04]" />
-      <div className="relative flex flex-col items-center gap-3 text-ink-muted">
-        <div className="w-14 h-14 rounded-full bg-ink/85 text-paper flex items-center justify-center">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <div
+      className={`aspect-video rounded-2xl bg-gradient-to-br ${hue} flex items-center justify-center relative overflow-hidden border border-line`}
+    >
+      <div className="absolute inset-0 opacity-30 mix-blend-overlay" style={{
+        backgroundImage:
+          "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>\")"
+      }} />
+      <div className="relative flex flex-col items-center gap-3 text-white/85">
+        <div className="w-16 h-16 rounded-full bg-white text-ink flex items-center justify-center shadow-lg">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path d="M8 5v14l11-7z" />
           </svg>
         </div>
-        <div className="text-sm font-medium text-ink">{title}</div>
-        <div className="text-xs">{note}</div>
+        <div className="text-base font-medium">{title}</div>
+        <div className="text-xs text-white/65">{note}</div>
+      </div>
+      <div className="absolute bottom-3 right-4 text-[10px] uppercase tracking-[0.25em] text-white/40 font-mono">
+        Coming soon
       </div>
     </div>
   );

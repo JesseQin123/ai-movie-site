@@ -4,7 +4,8 @@ import { SITE } from "@/lib/site-config";
 const links = [
   { href: "/", label: "5月30日活动" },
   { href: "/film-festival", label: "AI 电影节" },
-  { href: "/guide", label: "Tech Week 攻略" }
+  { href: "/guide", label: "Tech Week 攻略" },
+  { href: "/sponsors", label: "成为赞助商" }
 ];
 
 export function Nav() {

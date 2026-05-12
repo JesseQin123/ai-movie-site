@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSupabase } from "@/lib/supabase/server";
+import { getServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getOrCreateVisitorId } from "@/lib/visitor";
 
 export const runtime = "nodejs";
@@ -46,6 +46,12 @@ export async function POST(req: NextRequest) {
         { ok: false, error: "请输入有效的邮箱地址" },
         { status: 400 }
       );
+    }
+
+    if (!isSupabaseConfigured()) {
+      // Demo mode: pretend success so the form UX still works pre-launch.
+      // When Supabase env vars land, real persistence kicks in automatically.
+      return NextResponse.json({ ok: true, demo: true });
     }
 
     const visitor_id = getOrCreateVisitorId();

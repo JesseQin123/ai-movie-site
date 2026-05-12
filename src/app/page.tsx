@@ -1,55 +1,89 @@
 import Link from "next/link";
 import { AutoTrack } from "@/components/AutoTrack";
 import { RegisterForm } from "@/components/RegisterForm";
+import { Marquee } from "@/components/Marquee";
+import { Countdown } from "@/components/Countdown";
+import { SponsorTiers } from "@/components/SponsorTiers";
+import { SponsorLogoGrid } from "@/components/SponsorLogoGrid";
 import { EVENT } from "@/content/event";
 import { SITE } from "@/lib/site-config";
+
+const MARQUEE_ITEMS = [
+  "PRE-AI TECH WEEK NYC",
+  "SVAIFF · NEW YORK EDITION",
+  "FOUNDERS · INVESTORS · CREATORS",
+  "AI × FILM × FUTURE",
+  "MAY 30 · 2026",
+  "MANHATTAN ELITE CLUB",
+  "SOLO UNICORN CLUB"
+];
 
 export default function HomePage() {
   return (
     <>
       <AutoTrack page="/" />
 
-      {/* HERO */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-6 pt-24 pb-20">
-          <div className="text-sm uppercase tracking-[0.2em] text-ink-muted mb-6">
-            {EVENT.date}　·　{EVENT.time}　·　NYC
+      {/* HERO — cinematic */}
+      <section className="cinematic">
+        <div className="mx-auto max-w-6xl px-6 pt-28 pb-24">
+          <div className="flex items-center gap-3 mb-8">
+            <span className="inline-block w-2 h-2 rounded-full bg-gold animate-glow" />
+            <span className="text-[11px] uppercase tracking-[0.3em] text-white/65">
+              {EVENT.date} · {EVENT.time} · NYC
+            </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-semibold tracking-tighter2 leading-[1.05]">
-            Pre-AI Tech Week
-            <br />
-            <span className="text-accent">NYC.</span>
+          <h1 className="text-6xl md:text-[112px] font-semibold tracking-tighter2 leading-[0.95] text-white">
+            Pre-AI Tech<br />
+            Week <span className="text-gold">NYC.</span>
           </h1>
-          <p className="mt-8 text-xl md:text-2xl text-ink-soft max-w-3xl leading-relaxed">
+          <p className="mt-10 text-xl md:text-2xl text-white/75 max-w-3xl leading-relaxed">
             纽约 AI 科技周暨硅谷 AI 电影节纽约站新闻发布会。
             <br className="hidden md:inline" />
             在 NYC AI Tech Week 正式开幕前，提前进入核心生态圈。
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
+
+          <div className="mt-12 flex flex-wrap items-center gap-4">
             <Link
               href="#join"
-              className="bg-ink text-paper px-6 py-3 rounded-full text-base font-medium hover:opacity-90"
+              className="bg-white text-ink px-7 py-3.5 rounded-full text-base font-medium hover:opacity-90"
             >
               领取 Tech Week 攻略
             </Link>
             <Link
               href="#agenda"
-              className="border border-line bg-white px-6 py-3 rounded-full text-base hover:border-ink"
+              className="border border-white/25 text-white px-7 py-3.5 rounded-full text-base hover:border-white"
             >
               查看活动议程
             </Link>
             <Link
               href="/film-festival"
-              className="border border-line bg-white px-6 py-3 rounded-full text-base hover:border-ink"
+              className="border border-white/25 text-white px-7 py-3.5 rounded-full text-base hover:border-white"
             >
               AI 电影节纽约站 →
             </Link>
           </div>
+
+          <div className="mt-16 grid md:grid-cols-[1fr_auto] gap-10 items-end">
+            <div>
+              <div className="text-[11px] uppercase tracking-[0.3em] text-white/55 mb-3">
+                距活动开幕还有
+              </div>
+              <Countdown />
+            </div>
+            <div className="text-[11px] uppercase tracking-[0.3em] text-white/55 md:text-right">
+              授权方 / SVAIFF · 主办方 / MEC × Solo Unicorn Club
+            </div>
+          </div>
+        </div>
+
+        {/* marquee strip at the bottom of the hero */}
+        <div className="border-t border-white/10 py-5">
+          <Marquee items={MARQUEE_ITEMS} />
         </div>
       </section>
 
       {/* QUICK FACTS */}
-      <section className="border-b border-line">
+      <section className="border-b border-line bg-paper">
         <div className="mx-auto max-w-6xl px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
           <Fact label="时间" value={EVENT.date} sub={EVENT.time} />
           <Fact label="地点" value="NYC" sub={EVENT.location} />
@@ -106,12 +140,56 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* SPONSORS — 5 tiers + logo grid (招商中) + inquiry CTA */}
+      <section id="sponsors" className="cinematic scanlines">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <div className="text-[11px] uppercase tracking-[0.3em] text-gold mb-3">
+                Sponsorship · 5 tiers
+              </div>
+              <h2 className="text-4xl md:text-5xl font-semibold tracking-tighter2 text-white">
+                成为这场发布会的<br />合作伙伴。
+              </h2>
+              <p className="mt-6 text-white/70 max-w-xl leading-relaxed">
+                从冠名到展位，五档对应不同 ROI 与曝光深度。
+                所有赞助方品牌将进入 NYC AI Tech Week 全周生态联动与 400–450 家美国主流媒体发稿矩阵。
+              </p>
+            </div>
+            <Link
+              href="/sponsors"
+              className="bg-gold text-ink px-6 py-3 rounded-full text-sm font-medium hover:opacity-90"
+            >
+              查看完整赞助方案 →
+            </Link>
+          </div>
+
+          <div className="mt-12">
+            <SponsorTiers compact />
+          </div>
+
+          <div className="mt-16">
+            <div className="text-[11px] uppercase tracking-[0.3em] text-white/55 mb-5">
+              本次合作品牌（持续招商中）
+            </div>
+            <SponsorLogoGrid />
+            <div className="mt-6 text-sm text-white/55">
+              * 你的 Logo 将在线上线下物料、官网、媒体发稿及 Panel 现场出现 ——
+              <Link href="/sponsors" className="ml-1 underline underline-offset-4 hover:text-white">
+                立即洽谈
+              </Link>
+              。
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* WHO */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-6 py-24 grid md:grid-cols-2 gap-12">
           <div>
             <div className="text-sm uppercase tracking-[0.2em] text-ink-muted mb-3">
-              Who's in the room
+              Who&apos;s in the room
             </div>
             <h2 className="text-4xl md:text-5xl font-semibold tracking-tighter2">
               这里的人。

@@ -1,9 +1,22 @@
 import Link from "next/link";
 import { AutoTrack } from "@/components/AutoTrack";
 import { RegisterForm } from "@/components/RegisterForm";
+import { Marquee } from "@/components/Marquee";
 import { SVAIFF } from "@/content/svaiff";
 
-export const metadata = { title: "硅谷 AI 电影节 · 纽约站" };
+export const metadata = {
+  title: "硅谷 AI 电影节 · 纽约站",
+  description:
+    "Silicon Valley AI Film Festival (SVAIFF) 纽约赛区。AI 全生成或深度参与的影像作品征集，2026 年 3 月起，2027 年 1 月硅谷总决赛。"
+};
+
+const MARQUEE = [
+  "SILICON VALLEY AI FILM FESTIVAL",
+  "NEW YORK EDITION · 2026",
+  "BEST FILM · BEST DIRECTOR · BEST AI INNOVATION",
+  "SHORT FILM · FEATURE",
+  "SUBMIT · MAR 1 — OCT 1, 2026"
+];
 
 export default function FilmFestivalPage() {
   return (
@@ -11,39 +24,47 @@ export default function FilmFestivalPage() {
       <AutoTrack page="/film-festival" />
 
       {/* HERO */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-6 pt-24 pb-20">
-          <div className="text-sm uppercase tracking-[0.2em] text-ink-muted mb-6">
-            {SVAIFF.nameEn} · NYC Edition
+      <section className="cinematic">
+        <div className="mx-auto max-w-6xl px-6 pt-28 pb-20">
+          <div className="flex items-center gap-3 mb-6">
+            <Laurel side="left" />
+            <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+              {SVAIFF.nameEn} · NYC Edition
+            </span>
+            <Laurel side="right" />
           </div>
-          <h1 className="text-5xl md:text-7xl font-semibold tracking-tighter2 leading-[1.05]">
+          <h1 className="text-5xl md:text-[104px] font-semibold tracking-tighter2 leading-[0.96] text-white">
             硅谷 AI 电影节
             <br />
-            <span className="text-accent">纽约站。</span>
+            <span className="text-gold">纽约站。</span>
           </h1>
-          <p className="mt-8 text-xl md:text-2xl text-ink-soft max-w-3xl leading-relaxed">
+          <p className="mt-8 text-xl md:text-2xl text-white/75 max-w-3xl leading-relaxed">
             {SVAIFF.intro}
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-12 flex flex-wrap gap-3">
             <Link
               href="/go/svaiff_submit"
-              className="bg-ink text-paper px-6 py-3 rounded-full text-base font-medium hover:opacity-90"
+              className="bg-gold text-ink px-7 py-3.5 rounded-full text-base font-medium hover:opacity-90"
             >
               前往报名投稿 →
             </Link>
             <Link
               href="#intent"
-              className="border border-line bg-white px-6 py-3 rounded-full text-base hover:border-ink"
+              className="border border-white/25 text-white px-7 py-3.5 rounded-full text-base hover:border-white"
             >
-              先留个邮箱（推荐）
+              先登记纽约赛区意向
             </Link>
             <Link
               href="/go/svaiff_official"
-              className="border border-line bg-white px-6 py-3 rounded-full text-base hover:border-ink"
+              className="border border-white/15 text-white/85 px-7 py-3.5 rounded-full text-base hover:border-white"
             >
               访问 SVAIFF 官网
             </Link>
           </div>
+        </div>
+
+        <div className="border-t border-white/10 py-5">
+          <Marquee items={MARQUEE} />
         </div>
       </section>
 
@@ -63,6 +84,39 @@ export default function FilmFestivalPage() {
                 <div className="mt-2 text-2xl font-semibold tracking-tightish">{s.phase}</div>
                 <div className="mt-3 font-mono text-sm">{s.date}</div>
                 <div className="mt-3 text-ink-soft text-sm leading-relaxed">{s.note}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AWARDS — visual cards */}
+      <section className="cinematic scanlines">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <div className="text-[11px] uppercase tracking-[0.3em] text-gold mb-3">
+            Awards · 12 categories
+          </div>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-tighter2 text-white">
+            可以拿走的奖。
+          </h2>
+          <p className="mt-4 text-white/65 max-w-2xl">
+            所有奖项按短片类与长片类分别评选，由 SVAIFF 国际评委团评定。
+          </p>
+          <div className="mt-12 grid md:grid-cols-3 gap-3">
+            {SVAIFF.awards.map((a, i) => (
+              <div
+                key={a}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 flex items-center gap-4 hover:border-gold/40 transition-colors"
+              >
+                <div className="text-gold/80">
+                  <Laurel side="left" />
+                </div>
+                <div>
+                  <div className="text-xs text-white/45 font-mono">
+                    #{String(i + 1).padStart(2, "0")}
+                  </div>
+                  <div className="text-base text-white">{a}</div>
+                </div>
               </div>
             ))}
           </div>
@@ -130,7 +184,7 @@ export default function FilmFestivalPage() {
         </div>
       </section>
 
-      {/* JUDGING + AWARDS */}
+      {/* JUDGING + AWARDS WEIGHTS */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-6 py-24 grid md:grid-cols-2 gap-12">
           <Block title="评审标准（综合评分制）">
@@ -151,17 +205,18 @@ export default function FilmFestivalPage() {
               ))}
             </div>
           </Block>
-          <Block title="奖项设置（短片类 / 长片类分别评选）">
-            <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-ink-soft text-sm">
-              {SVAIFF.awards.map((a) => (
-                <div key={a}>· {a}</div>
-              ))}
-            </div>
+          <Block title="纽约赛区的优势">
+            <ul className="space-y-3 text-ink-soft text-sm leading-relaxed">
+              <li className="flex gap-3"><span className="text-accent">01</span><span>5/30 现场授奖与获奖短片片段映演 —— 直接面对 NYC AI 创业 / 投资 / 媒体生态。</span></li>
+              <li className="flex gap-3"><span className="text-accent">02</span><span>纽约赛区作品优先进入 SVAIFF 总赛区评审推荐池。</span></li>
+              <li className="flex gap-3"><span className="text-accent">03</span><span>媒体发稿矩阵（400–450 家）与社群联合推荐，加速曝光。</span></li>
+              <li className="flex gap-3"><span className="text-accent">04</span><span>与 NYC AI Tech Week 全周生态联动 —— 作品随活动手册触达整周观众。</span></li>
+            </ul>
           </Block>
         </div>
       </section>
 
-      {/* INTENT CAPTURE — KEY GROWTH MECHANIC */}
+      {/* INTENT CAPTURE */}
       <section id="intent" className="bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-6 py-24 grid md:grid-cols-2 gap-16">
           <div>
@@ -206,5 +261,29 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
       <div className="text-xs uppercase tracking-widest text-ink-muted">{title}</div>
       <div className="mt-3">{children}</div>
     </div>
+  );
+}
+
+function Laurel({ side }: { side: "left" | "right" }) {
+  // CSS-rendered laurel wreath using two svg paths.
+  const flip = side === "right" ? "scale-x-[-1]" : "";
+  return (
+    <svg
+      width="22"
+      height="28"
+      viewBox="0 0 22 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={flip}
+    >
+      <path d="M11 26 C 5 22, 3 14, 5 4" />
+      <path d="M5 7 C 7 8, 9 9, 10 11" />
+      <path d="M5 11 C 7 12, 9 13, 10 15" />
+      <path d="M6 15 C 8 16, 9 17, 10 19" />
+      <path d="M7 19 C 8 20, 9 21, 10 22" />
+    </svg>
   );
 }

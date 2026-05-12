@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSupabase } from "@/lib/supabase/server";
+import { getServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getOrCreateVisitorId, getRequestMeta } from "@/lib/visitor";
 
 export const runtime = "nodejs";
@@ -14,6 +14,10 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => ({}));
     const page = typeof body?.page === "string" ? body.page : "/";
     const utm = body?.utm && typeof body.utm === "object" ? body.utm : {};
+
+    if (!isSupabaseConfigured()) {
+      return NextResponse.json({ ok: true, skipped: true });
+    }
 
     const visitor_id = getOrCreateVisitorId();
     const { user_agent, referrer } = getRequestMeta();

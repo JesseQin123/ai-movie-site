@@ -18,6 +18,11 @@ export const metadata: Metadata = {
     siteName: SITE.brandFull,
     locale: "zh_CN",
     type: "website"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.brandFull,
+    description: SITE.tagline
   }
 };
 
